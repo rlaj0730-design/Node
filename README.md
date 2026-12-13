@@ -1,13 +1,17 @@
-# Node.js · Express 백엔드 실습
+# Node.js · Express 실습
 
-Node.js로 HTTP 요청과 응답을 직접 다룬 뒤, Express 라우터와 DB 연동으로 확장한 수업 실습입니다.
+[01 HTTP 서버](1.%EA%B8%B0%EC%B4%88/) → [02 GET](2.get/) → [03 POST](3.post/) → [04 Express](4.express/) → [05 MySQL](5.DB/) 순서로 요청을 받는 방식과 데이터를 저장하는 방식을 연습했습니다. [MX_Test](MX_Test/)에는 수업 종합 실습이 있습니다.
 
-| 경로 | 학습 내용 |
-| --- | --- |
-| `1.기초/` | 파일 시스템, 서버 시작, 요청·응답 객체 확인 |
-| `2.get/`, `3.post/` | 폼과 쿼리 값 처리, GET과 POST 비교 |
-| `4.express/` | 정적 파일 제공, 로그인 예제, 라우터 분리 |
-| `5.DB/` | DB 연결 설정과 데이터 처리 |
-| `MX_Test/` | 수업 실습 정리 |
+마지막 실습의 [회원 라우터](5.DB/routes/userRouter.js)에는 가입·로그인·정보 변경·탈퇴 요청이 모여 있습니다. 폼에서 받은 값이 Express 라우터를 거쳐 MySQL로 전달되는 흐름을 볼 수 있습니다.
 
-폴더별로 실행하는 예제입니다. `package.json`이 있는 예제에서 의존성을 설치하고, 해당 폴더의 진입 파일을 실행합니다. DB 예제는 로컬 접속 설정이 필요합니다.
+### DB 실습 실행
+
+`5.DB`에서 의존성을 설치한 뒤, 회원 라우터가 사용하는 테이블을 로컬 MySQL에 준비합니다. 환경 변수 `DB_USER`, `DB_NAME`, `DB_PASSWORD`, `SESSION_SECRET`은 실행할 터미널에 설정합니다. DB 호스트와 포트의 기본값은 `localhost`, `3306`입니다.
+
+```sh
+cd 5.DB
+npm ci
+node app.js
+```
+
+앱 주소는 `http://localhost:3000`입니다.
