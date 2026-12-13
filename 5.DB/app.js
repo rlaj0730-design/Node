@@ -24,7 +24,7 @@ app.use(
     session({
         httpOnly : true, // 세션 ID가 담긴 쿠키를 브라우저 JavaScript에서 접근하지 못하도록 제한하는 보안 설정
         resave : false, // 세션 내용이 바뀌지 않았는데도 요청이 들어올 때마다 세션을 다시 저장할지를 결정
-        secret : 'secret', // 세션 쿠키가 임의로 조작되는 것을 확인하는 데 사용하는 비밀키
+        secret : process.env.SESSION_SECRET, // 세션 쿠키가 임의로 조작되는 것을 확인하는 데 사용하는 비밀키
         store : new fileStore(), // 세션을 저장하기 위한 저장소
         saveUninitialized : false // 세션에 저장할 내용이 없더라도 저장할건지? 여부
     })
